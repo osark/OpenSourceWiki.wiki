@@ -1,8 +1,8 @@
-#Zen Coding And Netbeans Templates
+# Zen Coding And Netbeans Templates
 
 The objective is to write code quickly and efficiently.This tip focuses on HTML code, because it can be tedious to write, however, the technique can be applied to other languages using code editor plugins and different utilities.
 
-##[Zen Coding](https://code.google.com/p/zen-coding)
+## [Zen Coding](https://code.google.com/p/zen-coding)
 
 The main principle behind then coding is not to repeat yourself. It provides a short syntax to write HTML code.
 
@@ -48,7 +48,7 @@ And
 For more details check [Zen Coding cheat sheet - PDF](https://code.google.com/p/zen-coding/downloads/detail?name=ZenCodingCheatSheet.pdf)
 
 ---
-##Netbeans Code Templates
+## Netbeans Code Templates
 
 Netbeans (and most IDEs) provide a mechanism for writing code templates, that can be expanded.
 To check available templates in netbeans or create new ones, check `Tools > Options > Editor > Code Templates`.
