@@ -7,7 +7,7 @@ Bare git repos are most suitable for adding them as remotes to your local reposi
 
 First initialize bare git
 ```bash
-   $ git init --bare <REPO_NAME>.git
+   git init --bare <REPO_NAME>.git
 ```
 
 The `<REPO_NAME>` should be anything related to your project that contains alphanumeric characters (in both capital and small cases), underscores, dashes and dots (without and slashes, square and angular bracket, parentheses or curly braces).
@@ -57,9 +57,11 @@ Each developer will have to add the information of the newly created repo to the
 ```
 
 For the first/lead developer, you will have to populate the newly created remote repository with the following command.
+
      git push -u <remote_server_alias> master
 
-If you need to add all branches you can add --all flag as follow
+If you need to add all branches you can add --all flag as follow:
+
      git push --all -u <remote_server_alias>
 
 ---
