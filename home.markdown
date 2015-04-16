@@ -5,3 +5,10 @@ Although all the available tools are free and open source, the mentality behind 
 should be applicable across different technologies.
 
 Required software and code snippets can be found in the project files.
+
+---
+## Content
+* Editors and IDEs Tricks
+  * [Zen Coding and Netbeans Templates](zen-coding-nb-templates)
+* Git Tips and Tricks
+  * [Git Bare Repos](git-bare)
