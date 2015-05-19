@@ -3,6 +3,7 @@ Sometimes due to communication errors, the shared printer at `192.168.1/2.11` ge
 This is simple issue that a simple _resume_ command can bring the printer back to work.
 
 Here are simple steps to do that. [_All using SSH_] :(
+
 ---
 ## Using Command line
 
