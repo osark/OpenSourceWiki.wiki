@@ -22,7 +22,9 @@ This is the hard option.
 First you need to do something called "Port Forwarding".
 
 *From Shell:*
+```shell
       ssh -L 6310:localhost:631 root@git-server
+```
 
 *From Putty:*
   Search Google how to configure Putty to do that. Use the local port: 6310 and remote port:631
@@ -42,13 +44,17 @@ You can check that the printer is actually "On", connected to the server via USB
 
 If you already have a terminal and want to check if there are any printer errors, use the following commands:
 
+```shell
     $ tac /var/log/cups/error.log | less
+```
 
 This command will list the latest error logs from today. Hit `q` to stop this command and exit back to terminal.
 
 For listing order logs use the following commands:
 
+```shell
     $ zcat /var/log/cups/error_log.* | tac | less
+```
 
 This will aggregate all error logs available order that today.
 
