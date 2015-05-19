@@ -11,7 +11,7 @@ This is the simplest solution. You just have to log into the git-server through 
 
 From terminal:
 ```shell
-    $ cupsenable shared_printer
+    cupsenable shared_printer
 ```
 Where *shared_printer* is actually the name of our printer.
 
@@ -45,15 +45,15 @@ You can check that the printer is actually "On", connected to the server via USB
 If you already have a terminal and want to check if there are any printer errors, use the following commands:
 
 ```shell
-    $ tac /var/log/cups/error.log | less
+    tac /var/log/cups/error.log | less
 ```
 
 This command will list the latest error logs from today. Hit `q` to stop this command and exit back to terminal.
 
-For listing order logs use the following commands:
+For listing older logs use the following commands:
 
 ```shell
-    $ zcat /var/log/cups/error_log.* | tac | less
+    zcat /var/log/cups/error_log.* | tac | less
 ```
 
 This will aggregate all error logs available order that today.
