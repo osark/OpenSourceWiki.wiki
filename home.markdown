@@ -13,3 +13,5 @@ Required software and code snippets can be found in the project files.
 * Git Tips and Tricks
   * [Git Bare Repos](git-bare)
 * [CUPS shared printer troubleshooting](cups_printer_paused)
+* Linux System Administration
+  * [Fix Files & Folders Permissions)(file-folder-fix-perms)
