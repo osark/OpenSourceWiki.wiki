@@ -70,3 +70,8 @@ By default, Jenkins doesn't come with Git plugin. You'll need to find and instal
   * The `.ssh` folder has permission `700` and the `id_rsa` file has permission `600`
 * Append file `$JENKINS_HOME/.ssh/id_rsa.pub` to git user `authorized_keys` file
 * When creating a new workspace, make sure that the authorization is using `jenkins` private key file.
+
+## Jenkins Git Plugin and CentOS 6.6
+Jenkins Git Plugin requires git of version `1.7.9` minimum, `1.8.x` recommended. The default git version on CentOs 6.6 is `1.7.1`.
+
+As a workaround, you can use `JGit` a Java git implementation that is bundles with `Git Client` a Jenkins plugin dependency for _Git Plugin_.
