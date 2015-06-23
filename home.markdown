@@ -12,6 +12,7 @@ Required software and code snippets can be found in the project files.
   * [Zen Coding and Netbeans Templates](zen-coding-nb-templates)
 * Git Tips and Tricks
   * [Git Bare Repos](git-bare)
+  * [Git Shell Prompt](git-shell-prompt)
 * [CUPS shared printer troubleshooting](cups_printer_paused)
 * Linux System Administration
   * [Fix Files & Folders Permissions](file-folder-fix-perms)
