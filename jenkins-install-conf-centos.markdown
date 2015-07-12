@@ -10,16 +10,28 @@ This guide can be applied to any Linux distribution, but tested only on Centos 6
 * [Jenkins Git Configuration](#jenkins-git-configuration)
 
 # Git Bare Repo
-Make sure that the server has Git installed, then follow the [guide to create new bare git repository](git-bare).
+Create a new user called `git` that will be used to create the bare git repo.
+Add ssh `authorized_keys` file to allow ssh authentication without password.
+Prevent interactive ssh login to `git` user account by changing login shell to the special `git-shell`.
 
-You can create a new user called `git` that will be used to create the bare git repo.
+```bash
+adduser git
+su git - # Switch to git user
+cd
+mkdir .ssh && chmod 700 .ssh
+touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys
+exit # exit git shell and return to root user
+cat /root/.ssh/authorized_keys >> /home/git/.ssh/authorized_keys
+which git-shell >> vi /etc/shells
+chsh git -s `which git-shell`
+```
+
+Make sure that the server has Git installed, then follow the [guide to create new bare git repository](git-bare).
 
 ## Post Git Init Checks
 
 After creating the new Git bare repository, remember to:
-* Check that Git port is accessible through firewall.
 * You have added all allowed users passwords in the `.ssh/authorized_keys` file in `git` home directory.
-* You can limit ssh access to only `push`/`pull` commands using `git-shell`, which is special login shell that prevents users from using non-git commands when connecting through `ssh` as Git user. Just make sure that this is final step, as this will prevent you from using `su git` command. You can find the needed commands as part of [the official Git documentation Chapter 4.4](http://git-scm.com/book/ch4-4.html)
 
 # Jenkins Installation
 Jenkins [official documentation for installation](https://wiki.jenkins-ci.org/display/JENKINS/Installing+Jenkins) covers the basic steps and gotchas that you might face while installing Jenkins.
@@ -50,10 +62,13 @@ For small and medium teams, we will use Jenkin's Own User database. The [officia
 
 To disallow anonymous users from accessing any information on Jenkins, we will use [Matrix-based Security](https://wiki.jenkins-ci.org/display/JENKINS/Standard+Security+Setup#StandardSecuritySetup-MatrixbasedSecurity)
 
-* Uncheck every option from `Anonymous` group.
-* Add new group called `authenticated` (all small caps).
-* Check every option for `authenticated`
+* Go to Jenkins Dashboard, usually `http://server_domain:8080`.
+* Select _Manage Jenkins_ then _Configure Global Security_.
+* Click _Enable Security_.
+* Select _Jenkins' own user database_.
+* In _Authorization_ section, select _Logged-in users can do anything_.
 * Make sure you click `Save`
+* You'll be promoted to create your first user. Remember the username and password.
 
 # Jenkins Git Configuration
 
@@ -63,12 +78,15 @@ By default, Jenkins doesn't come with Git plugin. You'll need to find and instal
 * Search for `git`
 * Select and Install `GIT plugin`
 * Restart Jenkins
-* Go to `JENKINS_HOME` directory.
+* Go to `JENKINS_HOME` directory (defaults to `/var/lib/jenkins`.
 * Change user to jenkins: `su jenkins`
 * Generate ssh keys: `ssh-keygen`
   * Make sure that the generated key is found at `$JENKINS_HOME/.ssh/id_rsa`
   * The `.ssh` folder has permission `700` and the `id_rsa` file has permission `600`
 * Append file `$JENKINS_HOME/.ssh/id_rsa.pub` to git user `authorized_keys` file
+```bash
+cat /var/lib/jenkins/.ssh/id_ras.pub >> /home/git/.ssh/authorized_keys
+```
 * When creating a new workspace, make sure that the authorization is using `jenkins` private key file.
 
 ## Jenkins Git Plugin and CentOS 6.6
