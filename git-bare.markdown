@@ -53,7 +53,7 @@ Each developer will have to add the information of the newly created repo to the
 
 ```bash
    cd /path/to/local/git/project
-   git add remote <remote_server_alias> <remote_git_url>
+   git remote add <remote_server_alias> <remote_git_url>
 ```
 
 For the first/lead developer, you will have to populate the newly created remote repository with the following command.
