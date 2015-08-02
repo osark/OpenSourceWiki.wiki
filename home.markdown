@@ -18,3 +18,5 @@ Required software and code snippets can be found in the project files.
   * [Fix Files & Folders Permissions](file-folder-fix-perms)
   * [Internal Network Fixer](ark-network-fixer-script)
   * [Jenkins Installation & Configuration - _CentOs_ Edition](jenkins-install-conf-centos)
+* Drupal Gotcha
+  * Conditional Fields[drupal-conditional-fields]
