@@ -10,3 +10,8 @@ All Virtual Machines are located at `/home/Vm's/`. Each VM has two `vmnet` netwo
 It was requested that both VM's be available after booting the server. This was achieved using `/etc/rc.local` script.
 
 A version of the _rc_ script can be found on this wiki project files as `rc.local` on project root.
+
+# VMWare cmd
+To manage vmware VM's from command line, use `vmrun` command.
+[Online help for the command](https://www.vmware.com/support/ws55/doc/ws_learning_cli_vmrun.html)
+
