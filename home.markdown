@@ -22,3 +22,4 @@ Required software and code snippets can be found in the project files.
 * Drupal Gotcha
   * [Conditional Fields](drupal-conditional-fields)
   * [Bootrap Checkbox Tables](drupal-bt-checkbox-table)
+* [Drupal 8 Reference](drupal-8-ref)
