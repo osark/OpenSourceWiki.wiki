@@ -11,3 +11,4 @@ You can find the plan sheet at [Drupal 8 Plan](https://docs.google.com/spreadshe
 * Create new page for each topic with most helpful resource under this list.
 * [Render Pipeline](drupal-8-render-pipeline)
 * [Request Life Cycle](drupal-8-lifecycle)
+* [Drush Installation](drupal-8-drush-installation)
