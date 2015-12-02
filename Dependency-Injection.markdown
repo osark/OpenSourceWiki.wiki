@@ -93,7 +93,7 @@ $twig = \Drupal::getContainer()->get('twig') ;
 #### * Whats the difference between 3 ways ?
 ##### No mainly difference between all ways but first one required you to receive twig variable in the constructor as parameter .
 
-#### * I Cannot see the twig error just one message for all conditions ?
+#### * I Cannot see the twig error just one message for all cases ?
 #####  - You should make sure that your logging and errors is enable '' yoursite/admin/config/development/logging '' .
 
 		
