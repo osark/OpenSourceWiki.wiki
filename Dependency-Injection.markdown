@@ -3,27 +3,32 @@
 we are going to explain how dependency injection with twig as example .
 
 ## Resources
-* [LSP](http://php.net/manual/en/language.oop5.late-static-bindings.php) .
+* [Late Static Binding](http://php.net/manual/en/language.oop5.late-static-bindings.php) .
 * [ClassResolver](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!DependencyInjection!ClassResolver.php/class/ClassResolver/8) .
 * [getInstanceFromDefinition](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21DependencyInjection%21ClassResolver.php/function/ClassResolver%3A%3AgetInstanceFromDefinition/8) .
 
-### A. By hooking theme like drupal 7 
-### B. By Dependency Injection 
+### Dependency Injection 
 In Dependency Injection we have over three solutions to load and render TWIG as example
 
 #### 1. By implement `ContainerInjectionInterface` interface in your controller  
 implement this interface you must add `create` method like this
 ```bash
-    protected $twig ;
-    public function __construct(\Twig_Environment $twig)
-    {
-        $this->twig = $twig ;
-    }
-    public static function create(ContainerInterface $container)
-    {
-        return new static(
-            $container->get('twig')
-        );
+    class CustomController implements ContainerInjectionInterface {
+
+        protected $twig ;
+
+        public function __construct(\Twig_Environment $twig)
+        {
+            $this->twig = $twig ;
+        }
+
+        public static function create(ContainerInterface $container)
+        {
+            return new static(
+                $container->get('twig')
+            );
+        }
+
     }
 ```
 >	`public static function create(ContainerInterface $container)`
@@ -58,9 +63,15 @@ _NOTES_:
 * After implement this interface you must add (setContainer) method like this .
 
 ```bash	
-	public function setContainer(ContainerInterface $container = null)
-    {
-        $this->twig = $container->get('twig') ;
+    class CustomController implements ContainerAwareInterface {
+
+        protected $twig ;
+
+        public function setContainer(ContainerInterface $container = null)
+        {
+            $this->twig = $container->get('twig') ;
+        }
+
     }
 ```
 
@@ -71,11 +82,10 @@ _NOTES_:
 * make sure you are implement (ContainerAwareInterface)[#]
 * The responsible class about call your create function is [ClassResolver](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!DependencyInjection!ClassResolver.php/class/ClassResolver/8) and method is [getInstanceFromDefinition](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21DependencyInjection%21ClassResolver.php/function/ClassResolver%3A%3AgetInstanceFromDefinition/8)
     
-### 3. By get container directly
+### 3. By get container directly _( not recommended )_
 ```bash
-$variable = \Drupal::getContainer()->get('twig')
+$twig = \Drupal::getContainer()->get('twig') ;
 ```
-
 	
  
 ## Common Questions
