@@ -28,26 +28,26 @@ implement this interface you must add `create` method like this
 ```
 >	`public static function create(ContainerInterface $container)`
 
-make sure your function is public and static because it called without instance of your controller 
+* make sure your function is public and static because it called without instance of your controller 
 
 >	`return new static();`
 
-this new concept called (late static binding LSP) start with php 5.3+ you will find info
+* this new concept called (late static binding LSP) start with php 5.3+ you will find info
 [here](http://php.net/manual/en/language.oop5.late-static-bindings.php)
 
-more info [self vs static](http://stackoverflow.com/questions/5197300/new-self-vs-new-static) 
+* more info [self vs static](http://stackoverflow.com/questions/5197300/new-self-vs-new-static) 
 	
 >	`$container->get('twig')`
 	
-this load twig container and send to constructor as parameter
+* this load twig container and send to constructor as parameter .
 	
 >	`protected $twig ;`
 	 
-declare a variable , you can avoid this step and use magic function as you like 
+* declare a variable , you can avoid this step and use magic function as you like .
 	 
 >	`public function __construct(\Twig_Environment $twig)`
 	
-in constructor must receive twig as parameter and assign to protected twig variable 
+* in constructor must receive twig as parameter and assign to protected twig variable .
 
 _NOTES_:
 
@@ -55,7 +55,7 @@ _NOTES_:
 	
 #### 2. By implement ContainerAwareInterface interface in your controller
 
-After implement this interface you must add (setContainer) method like this
+* After implement this interface you must add (setContainer) method like this .
 
 ```bash	
 	public function setContainer(ContainerInterface $container = null)
@@ -83,8 +83,8 @@ $variable = \Drupal::getContainer()->get('twig')
 #### * Whats the difference between 3 ways ?
 ##### No mainly difference between all ways but first one required you to receive twig variable in the constructor as parameter .
 
-#### * I Cannot See the twig error just one message for all conditions ?
-#####  - You should make sure that your logging and errors is enable '' yoursite/admin/config/development/logging ''
+#### * I Cannot see the twig error just one message for all conditions ?
+#####  - You should make sure that your logging and errors is enable '' yoursite/admin/config/development/logging '' .
 
 		
     
