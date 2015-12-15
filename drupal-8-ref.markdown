@@ -13,4 +13,6 @@ You can find the plan sheet at [Drupal 8 Plan](https://docs.google.com/spreadshe
 * [Request Life Cycle](drupal-8-lifecycle)
 * [Drush Installation](drupal-8-drush-installation)
 * [Dependency Injection](Dependency-Injection)
-* [Twig Debug](drupal-8-twig-debug)
+* Twig Template Engine
+  * [Twig Debug](drupal-8-twig-debug)
+  * [Drupal Twig Extension](drupal-8-twig-ext) 
