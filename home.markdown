@@ -24,3 +24,5 @@ Required software and code snippets can be found in the project files.
   * [Bootrap Checkbox Tables](drupal-bt-checkbox-table)
   * [Drupal testing scripts](drupal-test-script)
 * [Drupal 8 Reference](drupal-8-ref)
+* Front-end Patterns
+  * [Sticky Footer](front-sticky-footer)
