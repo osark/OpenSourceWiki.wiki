@@ -13,7 +13,7 @@ During Twig development, we need to enable Twig debugging to see what are the te
 
 ## Guide
 1. Copy `sites/example.settings.local.php` to `sites/default/settings.local.php`
-2. Edit `sites/default/settings.local.php` line 92  to change `DRUPAL_ROOT . '/sites/development.service.yml` to `__DIR__ . '/../development.service.yml`
+2. Edit `sites/default/settings.local.php` line 92  to change `DRUPAL_ROOT . '/sites/development.services.yml` to `__DIR__ . '/../development.services.yml`
 2. Uncomment the files that include the `settings.local.php` in `settings.php`
    ```php
    if (file_exists(__DIR__ . '/settings.local.php')) {
