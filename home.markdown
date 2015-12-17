@@ -20,7 +20,7 @@ Required software and code snippets can be found in the project files.
   * [Jenkins Installation & Configuration - _CentOs_ Edition](jenkins-install-conf-centos)
   * [EasyApache mod_proxy_wstunnel](easyapache-centos-mod-proxywstunne)
   * [Dev Server Virtual Machines](dev-vmware)
-  * [Build PHP 5.2 on CentOs 6](build-php-52-centos-6]
+  * [Build PHP 5.2 on CentOs 6](build-php-52-centos-6)
 * Drupal Gotcha
   * [Conditional Fields](drupal-conditional-fields)
   * [Bootrap Checkbox Tables](drupal-bt-checkbox-table)
