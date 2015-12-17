@@ -17,6 +17,10 @@ __Use virtual box and only for testing purposes.__
 4. Downgrade libxml2 rpm package `sudo yum downgrade libxml2-2.7.6-1.el6.rfx`
 5. Download PHP 5.2 build dependencies
    ```bash
-   sudo yum -y install gcc make gcc-c++ cpp kernel-headers.x86_64 libxml2-devel openssl-devel bzip2-devel libjpeg-devel libpng-devel freetype-devel openldap-devel postgresql-devel aspell-devel net-snmp-devel libxslt-devel libc-client-devel libicu-devel gmp-devel curl-devel libmcrypt-devel unixODBC-devel pcre-devel sqlite-devel db4-devel enchant-devel libXpm-devel mysql-devel readline-devel libedit-devel recode-devel libtidy-devel
+   sudo yum -y install gcc make gcc-c++ cpp kernel-headers.x86_64 libxml2-devel openssl-devel \
+bzip2-devel libjpeg-devel libpng-devel freetype-devel openldap-devel postgresql-devel \
+aspell-devel net-snmp-devel libxslt-devel libc-client-devel libicu-devel gmp-devel curl-devel \
+libmcrypt-devel unixODBC-devel pcre-devel sqlite-devel db4-devel enchant-devel libXpm-devel \
+mysql-devel readline-devel libedit-devel recode-devel libtidy-devel
   ```
 6. Build PHP 5.2 using _phpenv_ `phpenv install 5.2.17`
