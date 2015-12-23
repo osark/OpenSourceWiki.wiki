@@ -28,3 +28,4 @@ Required software and code snippets can be found in the project files.
 * [Drupal 8 Reference](drupal-8-ref)
 * Front-end Patterns
   * [Sticky Footer](front-sticky-footer)
+  * [Banner Patterns](front-banner-patterns)
