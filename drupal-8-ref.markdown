@@ -14,6 +14,7 @@ You can find the plan sheet at [Drupal 8 Plan](https://docs.google.com/spreadshe
 * [Drush Installation](drupal-8-drush-installation)
 * [Dependency Injection](Dependency-Injection)
 * [Config Menu Links](drupal-8-config-menu-links)
+* [Entity Content](drupal-8-entity-content)
 * Twig Template Engine
   * [Twig Debug](drupal-8-twig-debug)
   * [Drupal Twig Extension](drupal-8-twig-ext) 
