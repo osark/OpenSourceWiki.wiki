@@ -1,0 +1,125 @@
+# Send Multi part Mail in Drupal 7/8 
+
+## Resources
+* [Reach More People and Improve Your Spam Score](http://php.net/manual/en/language.oop5.late-static-bindings.php) .
+* [Multipart Content Type](https://www.w3.org/Protocols/rfc1341/7_2_Multipart.html) .
+* [Syntax of boundary](http://stackoverflow.com/questions/4656287/what-rules-apply-to-mime-boundary) .
+
+### Why Multi-Part Email is Important
+
+- Most of Emails Reported as Spam and not Deliver to Client mail , so there was steps you must follow when you send email to limit spam score , So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types one is `text/plain` for Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application can parse HTML tags .
+
+### Implementation in Drupal 7
+
+```bash
+drupal_mail('module_name', 'TEST_SMTP', 'client@example.com', 'en' ,['key' => 'value']);
+```
+>   * Implementation in drupal 7 like drupal 8 , the only difference that drupal 7 using `drupal_mail` function and in drupal 8 you must get mail manager service to send mails .
+
+### Implementation in Drupal 8
+```bash
+class DefaultController implements ContainerAwareInterface {
+	
+	/** @var MailManager */
+	protected $mailManager;
+	
+	/* dependcy injection */
+	public function setContainer(ContainerInterface $container = null) {
+		$this->mailManager = $container->get('plugin.manager.mail');
+    }
+    
+	public function testSendMailAction() {
+		$this->mailManager->mail('module_name', 'TEST_SMTP', 'client@example.com', 'en' ,['key' => 'value']);
+		return [
+			'#type' => 'markup',
+			'#markup' => 'This Page In development '
+		];
+	}
+	
+}
+```
+
+>  `class DefaultController implements ContainerAwareInterface` 
+* Your controller name implement ContainerAwareInterface to inject mail service to your controller , also you can extend ControllerBase if you need but in this case we dont` need to extend more Controller base
+
+>   `$this->mailManager = $container->get('plugin.manager.mail');`
+* this line to get mail manager service 
+
+
+>   `$this->mailManager->mail('module_name', 'TEST_SMTP', 'client@example.com', 'en');`
+* its very simple first paramter is your module name to call hook_mail , second paramter is the key that use in hook_mail to specify content , third paratmter is client mail and you can add more than one email by using , sperartor between emails
+, 'en' thats the encode of email ,and last paramter to send paramters as asscioative array that will recieve in hook_mail 
+
+- Now open your `module_name.module` file and implement hook_mail function
+
+```bash
+function module_name_mail($key, &$message, $params) {
+
+  $message['from'] = \Drupal::config('system.site')->get('mail');
+  $Plainttext = "Plaint Text Part";
+  $HTMLpart = "<h1>HTML Part</h1>";
+  switch($key)
+  {
+    case 'TEST_SMTP' :
+      $message['subject'] = 'Test Email from Opensource Wiki';
+      $message['headers'] = array(
+        'MIME-Version' => '1.0',
+        'Content-Type' => "multipart/alternative", 
+        'Content-Transfer-Encoding' => '8Bit',
+        'X-Mailer' => 'Drupal'
+      );
+      $message['body'][] = "\r\n--\r\n";
+      $message['body'][] = 'Content-Type: text/plain; charset=utf-8;';
+      $message['body'][] = "$Plainttext";
+      $message['body'][] = "\r\n--\r\n";
+      $message['body'][] = "Content-Type: text/html; charset=utf-8;";
+      $message['body'][] = "$HTMLpart";
+      $message['body'][] = "\r\n-- --\r\n";
+      break;
+  }
+
+}
+```
+- This is the important part in your code to send email 
+
+>   `$message['from'] = \Drupal::config('system.site')->get('mail');`
+* To specify the sender email by this code , but we always use system site email (you can change this to any email as you like)
+
+>   `$message['subject'] = 'Test Email from Opensource Wiki';`
+* set subject of email 
+
+>   `$message['headers'] = array(
+	'MIME-Version' => '1.0',
+	'Content-Type' => "multipart/alternative",
+	'Content-Transfer-Encoding' => '8Bit',
+	'X-Mailer' => 'Drupal'
+);
+`
+* set headers of emali and make sure you are set content type as multipart/alternative 
+
+>   `['body'][] = "\r\n--\r\n";
+$message['body'][] = 'Content-Type: text/plain; charset=utf-8;';
+$message['body'][] = "$Plainttext";
+$message['body'][] = "\r\n--\r\n";
+$message['body'][] = "Content-Type: text/html; charset=utf-8;";
+$message['body'][] = "$HTMLpart";
+$message['body'][] = "\r\n-- --\r\n";
+`
+* You Must Add boundary code before and after each content type but its not required to do that if you are using PHP_Mailer Library 
+this part to set plain text and html tags (syntax is very important check Resources)
+
+>   `
+$message['params']['attachments'][] = array(
+	'filecontent' => file_get_contents(PATH_OF_FILE),
+	'filename' => 'file_name.extention',
+	'filemime' => 'application/type',
+);`
+* To Attach Files use this code 
+
+_NOTES_:
+
+* Some Library or PHP native needs to encode your file after using file_get_contents function , check your library requirements .
+* Email Client Applications use base64_decode to decode attachment as default .
+* Download and enable [SMTP](https://www.drupal.org/project/smtp) Module then enter your SMTP configuration from `http://host/config/system/smtp` .
+* Change Mailing System by this command `drush cset system.mail interface.default SMTPMailSystem` .
+
