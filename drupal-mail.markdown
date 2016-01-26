@@ -40,7 +40,7 @@ class DefaultController implements ContainerAwareInterface {
 ```
 
 >  `class DefaultController implements ContainerAwareInterface` 
-* Your controller name implement ContainerAwareInterface to inject mail service into controller , also you can extend ControllerBase if you need but in this case we dont` need to extend base Controller 
+* Your controller name implement ContainerAwareInterface to inject mail service into Controller , also you can extend ControllerBase if you need but in this case we don't` need to extend base Controller 
 
 >   `$this->mailManager = $container->get('plugin.manager.mail');`
 * this line to get mail manager service 
@@ -83,7 +83,7 @@ function module_name_mail($key, &$message, $params) {
 - This is the important part in your code to send email 
 
 >   `$message['from'] = \Drupal::config('system.site')->get('mail');`
-* To specify the sender email by this code , but we always use system site email (you can change this to any email as you like)
+* To specify the sender email by this Code , but we always use system site email (you can change this to any email as you like)
 
 >   `$message['subject'] = 'Test Email from Opensource Wiki';`
 * set subject of email 
@@ -95,7 +95,7 @@ function module_name_mail($key, &$message, $params) {
 	'X-Mailer' => 'Drupal'
 );
 `
-* set headers of emali and make sure you are set content type as multipart/alternative 
+* set headers of email and make sure you are set content type as multipart/alternative 
 
 >   `['body'][] = "\r\n--\r\n";
 $message['body'][] = 'Content-Type: text/plain; charset=utf-8;';
@@ -106,7 +106,7 @@ $message['body'][] = "$HTMLpart";
 $message['body'][] = "\r\n-- --\r\n";
 `
 * You Must Add boundary code before and after each content type but its not required to do that if you are using PHP_Mailer Library 
-this part to set plain text and html tags (syntax is very important check Resources)
+this part to set plain text and HTML tags (syntax is very important check Resources)
 
 >   `
 $message['params']['attachments'][] = array(
@@ -118,7 +118,7 @@ $message['params']['attachments'][] = array(
 
 _NOTES_:
 
-* Some Library or PHP native needs to encode your file after using file_get_contents function , check your library requirements .
+* Some Library or PHP native needs to encode your file after using file_get_contents function , check your library requirements.
 * Email Client Applications use base64_decode to decode attachment as default .
 * Download and enable [SMTP](https://www.drupal.org/project/smtp) Module then enter your SMTP configuration from `http://host/config/system/smtp` .
 * Change Mailing System by this command `drush cset system.mail interface.default SMTPMailSystem` .
