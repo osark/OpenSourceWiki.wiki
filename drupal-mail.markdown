@@ -47,8 +47,8 @@ class DefaultController implements ContainerAwareInterface {
 
 
 >   `$this->mailManager->mail('module_name', 'TEST_SMTP', 'client@example.com', 'en');`
-* its very simple first parameter is your module name to call hook_mail , second parameter is the key that use in hook_mail to specify content , third parameter is client mail and you can add more than one email by using , sperartor between emails
-, 'en' thats the encode of email ,and last parameter to send parameters as asscioative array that will recieve in hook_mail 
+* its very simple first parameter is your module name to call hook_mail , second parameter is the key that use in hook_mail to specify content , third parameter is client mail and you can add more than one email by using , separator between emails
+, 'en' thats the encode of email ,and last parameter to send parameters as associative array that will receive in hook_mail 
 
 - Now open your `module_name.module` file and implement hook_mail function
 
