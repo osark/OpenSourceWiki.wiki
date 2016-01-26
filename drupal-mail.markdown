@@ -7,7 +7,7 @@
 
 ### Why Multi-Part Email is Important
 
-- Most of Emails Reported as Spam and not Deliver to Client mail , so there was steps you must follow when you send email to limit spam score , So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types first one is `text/plain` this is for  Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application able to parse HTML tags .
+- Most of Emails Reported as Spam and not Deliver to Client mail, so there was steps you must follow when you send email to limit spam score, So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types first one is `text/plain` this is for  Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application able to parse HTML tags .
 
 ### Implementation in Drupal 7
 
