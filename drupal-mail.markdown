@@ -1,7 +1,7 @@
 # Send Multi part Mail in Drupal 7/8 
 
 ## Resources
-* [Getting your email past the spam filters](http://help.pardot.com/customer/portal/articles/2128167-spam-filters-and-how-to-avoid-them)
+* [How to Avoid Spam Filters](http://help.pardot.com/customer/portal/articles/2128167-spam-filters-and-how-to-avoid-them)
 * [Reach More People and Improve Your Spam Score](https://litmus.com/blog/reach-more-people-and-improve-your-spam-score-why-multi-part-email-is-important) .
 * [Multipart Content Type](https://www.w3.org/Protocols/rfc1341/7_2_Multipart.html) .
 * [Syntax of boundary](http://stackoverflow.com/questions/4656287/what-rules-apply-to-mime-boundary) .
