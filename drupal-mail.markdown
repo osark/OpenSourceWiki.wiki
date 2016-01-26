@@ -7,7 +7,7 @@
 
 ### Why Multi-Part Email is Important
 
-- Most of Emails Reported as Spam and not Deliver to Client mail, so there was steps you must follow when you send email to limit spam score, So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types first one is `text/plain` this is for  Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application able to parse HTML tags .
+- Most of Emails reported as spam and not deliver to client mail, So there was steps you must follow when you send email to limit spam score and the Preference is use `multipart/alternative` as  content type then Separate your mail body in two content types first one is `text/plain` this is for  Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application able to parse HTML tags .
 
 ### Implementation in Drupal 7
 
@@ -40,15 +40,15 @@ class DefaultController implements ContainerAwareInterface {
 ```
 
 >  `class DefaultController implements ContainerAwareInterface` 
-* Your controller name implement ContainerAwareInterface to inject mail service into Controller , also you can extend ControllerBase if you need but in this case we don't` need to extend base Controller 
+* Implementing ContainerAwareInterface to inject mail service into Controller, also you can extend ControllerBase if you need but in this case we don't` need to extend BaseController class.
 
 >   `$this->mailManager = $container->get('plugin.manager.mail');`
 * this line to get mail manager service 
 
 
 >   `$this->mailManager->mail('module_name', 'TEST_SMTP', 'client@example.com', 'en');`
-* its very simple first parameter is your module name to call hook_mail , second parameter is the key that use in hook_mail to specify content , third parameter is client mail and you can add more than one email by using , separator between emails
-, 'en' thats the encode of email ,and last parameter to send parameters as associative array that will receive in hook_mail 
+* It's very simple to use, First parameter is your module name to call hook_mail , Second parameter is the key that use in hook_mail to specify content , Third parameter is client mail and you can add more than one email by using comma separator (,) between emails
+, 'en' thats the encode of email ,and last parameter for sending parameters as associative array that will receive in hook_mail 
 
 - Now open your `module_name.module` file and implement hook_mail function
 
@@ -80,10 +80,10 @@ function module_name_mail($key, &$message, $params) {
 
 }
 ```
-- This is the important part in your code to send email 
+- This is the important part in your code to send mail .
 
 >   `$message['from'] = \Drupal::config('system.site')->get('mail');`
-* To specify the sender email by this Code , but we always use system site email (you can change this to any email as you like)
+* To specify the sender email address by this Code and we always use system site email (you can change this to any email as you like)
 
 >   `$message['subject'] = 'Test Email from Opensource Wiki';`
 * set subject of email 
@@ -105,7 +105,7 @@ $message['body'][] = "Content-Type: text/html; charset=utf-8;";
 $message['body'][] = "$HTMLpart";
 $message['body'][] = "\r\n-- --\r\n";
 `
-* You Must Add boundary code before and after each content type but its not required to do that if you are using PHP_Mailer Library 
+* You must add boundary code before and after each content type but it is not required to do that if you are using PHP_Mailer Library 
 this part to set plain text and HTML tags (syntax is very important check Resources)
 
 >   `
@@ -114,11 +114,11 @@ $message['params']['attachments'][] = array(
 	'filename' => 'file_name.extention',
 	'filemime' => 'application/type',
 );`
-* To Attach Files use this code 
+* To attach files use this code 
 
 _NOTES_:
 
-* Some Library or PHP native needs to encode your file after using file_get_contents function , check your library requirements.
+* Some library or PHP native needs to encode your file after using file_get_contents function , check your library requirements.
 * Email Client Applications use base64_decode to decode attachment as default .
 * Download and enable [SMTP](https://www.drupal.org/project/smtp) Module then enter your SMTP configuration from `http://host/config/system/smtp` .
-* Change Mailing System by this command `drush cset system.mail interface.default SMTPMailSystem` .
+* Change mailing system by this command `drush cset system.mail interface.default SMTPMailSystem` .
