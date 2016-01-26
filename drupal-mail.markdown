@@ -7,7 +7,7 @@
 
 ### Why Multi-Part Email is Important
 
-- Most of Emails Reported as Spam and not Deliver to Client mail , so there was steps you must follow when you send email to limit spam score , So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types one is `text/plain` for Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application can parse HTML tags .
+- Most of Emails Reported as Spam and not Deliver to Client mail , so there was steps you must follow when you send email to limit spam score , So Preference is using `multipart/alternative` as  content type then Separate your mail body in two content types first one is `text/plain` this is for  Client Applications that's not Support or Cannot Parse HTML tags and the other is `text/html` for Client Applications that's support HTML but the priority for `text/html` if Client Application able to parse HTML tags .
 
 ### Implementation in Drupal 7
 
@@ -40,15 +40,15 @@ class DefaultController implements ContainerAwareInterface {
 ```
 
 >  `class DefaultController implements ContainerAwareInterface` 
-* Your controller name implement ContainerAwareInterface to inject mail service to your controller , also you can extend ControllerBase if you need but in this case we dont` need to extend more Controller base
+* Your controller name implement ContainerAwareInterface to inject mail service into controller , also you can extend ControllerBase if you need but in this case we dont` need to extend base Controller 
 
 >   `$this->mailManager = $container->get('plugin.manager.mail');`
 * this line to get mail manager service 
 
 
 >   `$this->mailManager->mail('module_name', 'TEST_SMTP', 'client@example.com', 'en');`
-* its very simple first paramter is your module name to call hook_mail , second paramter is the key that use in hook_mail to specify content , third paratmter is client mail and you can add more than one email by using , sperartor between emails
-, 'en' thats the encode of email ,and last paramter to send paramters as asscioative array that will recieve in hook_mail 
+* its very simple first parameter is your module name to call hook_mail , second parameter is the key that use in hook_mail to specify content , third parameter is client mail and you can add more than one email by using , sperartor between emails
+, 'en' thats the encode of email ,and last parameter to send parameters as asscioative array that will recieve in hook_mail 
 
 - Now open your `module_name.module` file and implement hook_mail function
 
@@ -122,4 +122,3 @@ _NOTES_:
 * Email Client Applications use base64_decode to decode attachment as default .
 * Download and enable [SMTP](https://www.drupal.org/project/smtp) Module then enter your SMTP configuration from `http://host/config/system/smtp` .
 * Change Mailing System by this command `drush cset system.mail interface.default SMTPMailSystem` .
-
