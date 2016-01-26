@@ -1,7 +1,7 @@
 # Send Multi part Mail in Drupal 7/8 
 
 ## Resources
-* [Reach More People and Improve Your Spam Score](http://php.net/manual/en/language.oop5.late-static-bindings.php) .
+* [Reach More People and Improve Your Spam Score](https://litmus.com/blog/reach-more-people-and-improve-your-spam-score-why-multi-part-email-is-important) .
 * [Multipart Content Type](https://www.w3.org/Protocols/rfc1341/7_2_Multipart.html) .
 * [Syntax of boundary](http://stackoverflow.com/questions/4656287/what-rules-apply-to-mime-boundary) .
 
