@@ -6,7 +6,9 @@ Although all the available tools are free and open source, the mentality behind 
 Required software and code snippets can be found in the project files.
 
 ---
+
 ## Content
+
 * Editors and IDEs Tricks
   * [Zen Coding and Netbeans Templates](zen-coding-nb-templates)
 * Git Tips and Tricks
@@ -31,3 +33,7 @@ Required software and code snippets can be found in the project files.
 * Front-end Patterns
   * [Sticky Footer](front-sticky-footer)
   * [Banner Patterns](front-banner-patterns)
+* [Node.js](https://nodejs.org/en/)
+  * [Installation](https://nodejs.org/en/download/)
+  * [Version Updates](node-update)
+
