@@ -30,6 +30,7 @@ Required software and code snippets can be found in the project files.
   * [Drupal 8 Profiler storage](drupal-8-profiler-storage)
   * [Drupal Mail](drupal-mail)
 * [Drupal 8 Reference](drupal-8-ref)
+  * [Drupal 8 Challenges](drupal8/challenges)
 * Front-end Patterns
   * [Sticky Footer](front-sticky-footer)
   * [Banner Patterns](front-banner-patterns)
