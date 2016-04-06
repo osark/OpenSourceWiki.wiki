@@ -25,6 +25,15 @@ composer require drupal/migrate_plus 8.1.*@dev
 composer require drupal/bootstrap 8.1.*@dev
 ```
 
+## Drupal and Module Update
+
+To update any modules or Drupal core:
+
+```bash
+composer update
+drush updb
+```
+
 ## Known Issues
 
 There is a serious performance issue with installing modules and themes using composer. Composer cache several `package.json` files from Drupal-composer site. Getting these files and caching theme takes time that sometimes can be really long based on internet traffic.  
