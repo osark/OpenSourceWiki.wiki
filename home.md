@@ -34,7 +34,7 @@ Required software and code snippets can be found in the project files.
   * [[Drupal Composer launcher 12|drupal-composer-12]]
 * [[Drupal 8 Reference|drupal-8-ref]]
   * [[Drupal Management using Composer|drupal-composer-mgmnt]]
-  * [[Drupal 8 Challenges|drupal8/challenges]]
+  * [[Drupal 8 Challenges|challenges]]
 * Front-end Patterns
   * [[Sticky Footer|front-sticky-footer]]
   * [[Banner Patterns|front-banner-patterns]]
