@@ -31,7 +31,7 @@ Required software and code snippets can be found in the project files.
   * [[Drupal testing scripts|drupal-test-script]]
   * [[Drupal 8 Profiler storage|drupal-8-profiler-storage]]
   * [[Drupal Mail|drupal-mail]]
-  * [[Drupal Composer launcher 12|drupal-composer-12]]
+  * [[Drupal Drush launcher v12|drupal-drush-12]]
 * [[Drupal 8 Reference|drupal-8-ref]]
   * [[Drupal Management using Composer|drupal-composer-mgmnt]]
   * [[Drupal 8 Challenges|challenges]]
